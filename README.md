@@ -112,11 +112,6 @@ O GitHub Pages nao executa este projeto porque ele e uma aplicacao Django,
 que precisa de Python, banco de dados e um servidor web. O Pages serve apenas
 arquivos estaticos, como HTML, CSS e JavaScript.
 
-Para o professor acessar por um link sem instalar nada, publique o projeto em
-uma hospedagem que execute Django, como Render, Railway ou outra semelhante.
-Nesse caso, sera necessario configurar as variaveis de ambiente e um banco de
-dados para a aplicacao.
-
 Observação
 ----------
 O GitHub armazena o código do projeto, mas não executa a aplicação Django.
