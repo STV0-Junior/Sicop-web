@@ -87,6 +87,40 @@ como usuario normal e rode uma vez:
 
 Depois, tente novamente o comando de ativacao.
 
+Como atualizar o projeto
+------------------------
+Se o projeto já estiver instalado no computador, abra o terminal dentro da
+pasta Sicop-web e ative o ambiente virtual antes de atualizar.
+
+1. Baixe as atualizações do GitHub:
+
+   git pull
+
+2. Se o arquivo requirements.txt tiver sido alterado, atualize as dependencias:
+
+   python -m pip install -r requirements.txt
+
+   No Linux, também pode ser usado:
+
+   python3 -m pip install -r requirements.txt
+
+3. Aplique novas alterações no banco de dados:
+
+   python manage.py migrate
+
+4. Inicie o sistema:
+
+   python manage.py runserver
+
+Depois, acesse http://127.0.0.1:8000/ no navegador.
+
+Para enviar alterações para o GitHub, use:
+
+   git status
+   git add .
+   git commit -m "Descreva a alteração realizada"
+   git push
+
 Banco de dados
 --------------
 No desenvolvimento local, o banco utilizado é o arquivo db.sqlite3,
