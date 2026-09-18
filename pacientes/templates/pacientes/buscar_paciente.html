@@ -1,0 +1,107 @@
+{% extends 'pacientes/base.html' %}
+{% block titulo %}Buscar Paciente{% endblock %}
+
+{% block conteudo %}
+<div class="card">
+  <h2>Buscar Paciente</h2>
+  <form method="get">
+    <div class="busca-bar">
+      <input type="text" name="q" placeholder="Digite CPF, CNS ou nome..."
+             value="{{ busca }}" autofocus>
+      <button type="submit" class="btn btn-buscar">Buscar</button>
+      {% if busca %}
+        <a href="{% url 'buscar_paciente' %}" class="btn btn-voltar">Limpar</a>
+      {% endif %}
+    </div>
+  </form>
+
+  {% if busca %}
+    <p style="margin-top:1rem; color:#666;">
+      <strong>{{ resultado|length }}</strong> resultado(s) para "{{ busca }}"
+    </p>
+  {% else %}
+    <p style="margin-top:1rem; color:#666;">
+      <strong>{{ resultado|length }}</strong> paciente(s) cadastrado(s)
+    </p>
+  {% endif %}
+
+  {% if resultado %}
+    {% for paciente in resultado %}
+    <div class="card" style="margin-top:1rem;">
+      <h2>{{ paciente.nome }}</h2>
+      <div class="form-grid" style="margin-bottom:1rem;">
+        <div class="field">
+          <label>CPF / CNS</label>
+          <span>{{ paciente.cpf_cns }}</span>
+        </div>
+        <div class="field">
+          <label>Data de nascimento</label>
+          <span>{{ paciente.data_nascimento|default:"—" }}</span>
+        </div>
+        <div class="field">
+          <label>Sexo</label>
+          <span>{{ paciente.get_sexo_display|default:"—" }}</span>
+        </div>
+        <div class="field">
+          <label>Contato</label>
+          <span>
+            {% if paciente.contato_nao_informado %}Não informado
+            {% else %}{{ paciente.contato|default:"—" }}{% endif %}
+          </span>
+        </div>
+      </div>
+
+      <h3 style="margin-top:1rem; font-size:1rem; color:#444;">Atendimentos</h3>
+      {% if paciente.atendimentos.all %}
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Procedimento</th>
+            <th>Data boleto</th>
+            <th>Status</th>
+            <th>Prazo</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for at in paciente.atendimentos.all %}
+          <tr>
+            <td>{{ at.get_tipo_procedimento_display }}</td>
+            <td>{{ at.procedimento }}</td>
+            <td>{{ at.data_boleto|default:"—" }}</td>
+            <td><span class="badge {{ at.status }}">{{ at.get_status_display }}</span></td>
+            <td><span class="badge {{ at.nivel_alerta }}">{{ at.label_alerta }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p style="color:#888;">Nenhum atendimento registrado.</p>
+      {% endif %}
+
+      {# Ações do paciente #}
+      <div class="acoes" style="margin-top:1rem;">
+        <a href="{% url 'detalhe_paciente' paciente.pk %}" class="btn btn-buscar">Abrir</a>
+        <a href="{% url 'editar_paciente' paciente.pk %}" class="btn btn-salvar">Editar</a>
+        <a href="{% url 'excluir_paciente' paciente.pk %}" class="btn btn-voltar">Excluir</a>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    {% if busca %}
+      <p style="margin-top:1rem; color:#888;">
+        Nenhum paciente encontrado para "{{ busca }}".
+      </p>
+    {% else %}
+      <p style="margin-top:1rem; color:#888;">
+        Nenhum paciente cadastrado ainda.
+        <a href="{% url 'novo_paciente' %}">Cadastrar o primeiro</a>.
+      </p>
+    {% endif %}
+  {% endif %}
+
+  <div class="acoes">
+    <a href="{% url 'index' %}" class="btn btn-voltar">Voltar</a>
+  </div>
+</div>
+{% endblock %}

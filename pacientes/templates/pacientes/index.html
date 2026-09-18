@@ -1,0 +1,15 @@
+{% extends 'pacientes/base.html' %}
+{% block titulo %}Início{% endblock %}
+
+{% block conteudo %}
+<div class="card" style="text-align:center; padding: 2.5rem 2rem;">
+  <p style="font-size:1rem; color:#555; margin-bottom:2rem;">
+    Secretaria Municipal de Saúde — Versão 1.0
+  </p>
+  <div class="menu-botoes">
+    <a href="{% url 'novo_paciente' %}" class="btn-menu verde">Novo Paciente</a>
+    <a href="{% url 'buscar_paciente' %}" class="btn-menu verde">Buscar Paciente</a>
+    <a href="{% url 'acompanhamento' %}" class="btn-menu laranja">Acompanhamento</a>
+  </div>
+</div>
+{% endblock %}

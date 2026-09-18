@@ -1,0 +1,142 @@
+{% extends 'pacientes/base.html' %}
+{% block titulo %}Acompanhamento{% endblock %}
+
+{% block conteudo %}
+<div class="card">
+  <h2>Acompanhamento</h2>
+  <form method="get">
+    <div class="busca-bar">
+      <input type="text" name="q" placeholder="Digite CPF ou CNS para abrir o paciente..."
+             value="{{ busca }}" autofocus>
+      <button type="submit" class="btn btn-buscar">Buscar</button>
+      {% if busca %}
+      <a href="{% url 'acompanhamento' %}" class="btn btn-voltar">Limpar</a>
+      {% endif %}
+    </div>
+  </form>
+</div>
+
+{% if paciente %}
+{# ── Ficha do paciente selecionado ── #}
+<div class="card">
+  <h2>{{ paciente.nome }}</h2>
+  <div class="form-grid" style="margin-bottom:1.2rem;">
+    <div class="field">
+      <label>CPF / CNS</label>
+      <span>{{ paciente.cpf_cns }}</span>
+    </div>
+    <div class="field">
+      <label>Contato</label>
+      <span>{% if paciente.contato_nao_informado %}Não informado{% else %}{{ paciente.contato|default:"—" }}{% endif %}</span>
+    </div>
+  </div>
+
+  {% if atendimento %}
+  <div style="border-top:1px solid var(--cinza-borda); padding-top:1rem; margin-top:.5rem;">
+    <div class="form-grid" style="margin-bottom:1rem;">
+      <div class="field">
+        <label>Procedimento</label>
+        <span>{{ atendimento.get_tipo_procedimento_display }} — {{ atendimento.procedimento }}</span>
+      </div>
+      <div class="field">
+        <label>Data do boleto</label>
+        <span>{{ atendimento.data_boleto|default:"—" }}</span>
+      </div>
+      <div class="field">
+        <label>Local</label>
+        <span>{{ atendimento.local|default:"—" }}</span>
+      </div>
+      <div class="field">
+        <label>Prazo</label>
+        <span class="badge {{ atendimento.nivel_alerta }}">{{ atendimento.label_alerta }}</span>
+      </div>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="field full">
+          <label>Status</label>
+          <div class="radio-group">
+            {% for val, label in form.fields.status.choices %}
+            <label>
+              <input type="radio" name="status" value="{{ val }}"
+                {% if atendimento.status == val %}checked{% endif %}>
+              {{ label }}
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="field">
+          <label for="id_data_1_aviso">Data 1º aviso</label>
+          <input type="date" name="data_1_aviso" id="id_data_1_aviso"
+                 value="{{ atendimento.data_1_aviso|default:'' }}">
+        </div>
+        <div class="field">
+          <label for="id_data_2_aviso">Data 2º aviso</label>
+          <input type="date" name="data_2_aviso" id="id_data_2_aviso"
+                 value="{{ atendimento.data_2_aviso|default:'' }}">
+        </div>
+        <div class="field full">
+          <label for="id_observacao">Observação</label>
+          <textarea name="observacao" id="id_observacao" rows="3">{{ atendimento.observacao }}</textarea>
+        </div>
+      </div>
+      <div class="acoes">
+        {% if paciente.contato and not paciente.contato_nao_informado %}
+        <a href="https://wa.me/55{{ paciente.contato|cut:' '|cut:'-'|cut:'('|cut:')' }}"
+           target="_blank" class="btn btn-enviar">Enviar WhatsApp</a>
+        {% endif %}
+        <button type="submit" class="btn btn-salvar">Salvar</button>
+      </div>
+    </form>
+  </div>
+  {% else %}
+  <p style="color:#888; margin-top:1rem;">Nenhum atendimento ativo para este paciente.</p>
+  {% endif %}
+</div>
+
+{% else %}
+{# ── Lista geral de pendentes ── #}
+<div class="card">
+  <h2>Pendentes — ordenados por prazo</h2>
+  {% if lista_pendentes %}
+  <table class="tabela">
+    <thead>
+      <tr>
+        <th>Paciente</th>
+        <th>Procedimento</th>
+        <th>Local</th>
+        <th>Data boleto</th>
+        <th>Prazo</th>
+        <th>ACS</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for at in lista_pendentes %}
+      <tr>
+        <td>{{ at.paciente.nome }}</td>
+        <td>{{ at.get_tipo_procedimento_display }} — {{ at.procedimento }}</td>
+        <td>{{ at.local|default:"—" }}</td>
+        <td>{{ at.data_boleto|default:"—" }}</td>
+        <td><span class="badge {{ at.nivel_alerta }}">{{ at.label_alerta }}</span></td>
+        <td>{{ at.acs|default:"—" }}</td>
+        <td>
+          <a href="?q={{ at.paciente.cpf_cns }}" class="btn btn-buscar"
+             style="padding:.3rem .8rem; font-size:.8rem;">Abrir</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:#888;">Nenhum atendimento pendente no momento.</p>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="acoes">
+  <a href="{% url 'index' %}" class="btn btn-voltar">Voltar</a>
+</div>
+{% endblock %}

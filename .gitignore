@@ -1,0 +1,18 @@
+# Banco e dados locais
+db.sqlite3
+media/
+
+# Segredos e ambiente local
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+
+# Django
+staticfiles/
+
+# Ambientes virtuais
+.venv/
+venv/

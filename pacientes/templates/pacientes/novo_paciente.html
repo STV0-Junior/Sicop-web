@@ -1,0 +1,106 @@
+{% extends 'pacientes/base.html' %}
+{% block titulo %}Novo Paciente{% endblock %}
+
+{% block conteudo %}
+<div class="card">
+  <h2>Dados do Paciente</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-grid">
+      <div class="field full">
+        <label for="id_nome">Nome do paciente</label>
+        <input type="text" name="nome" id="id_nome" required
+               value="{{ form.nome.value|default:'' }}">
+      </div>
+      <div class="field">
+        <label for="id_cpf_cns">CPF / CNS</label>
+        <input type="text" name="cpf_cns" id="id_cpf_cns" required
+               value="{{ form.cpf_cns.value|default:'' }}">
+      </div>
+      <div class="field">
+        <label for="id_data_nascimento">Data de nascimento</label>
+        <input type="date" name="data_nascimento" id="id_data_nascimento"
+               value="{{ form.data_nascimento.value|default:'' }}">
+      </div>
+      <div class="field">
+        <label for="id_sexo">Sexo</label>
+        <select name="sexo" id="id_sexo">
+          {% for val, label in form.fields.sexo.choices %}
+          <option value="{{ val }}" {% if form.sexo.value == val %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="id_contato">Contato</label>
+        <input type="text" name="contato" id="id_contato"
+               value="{{ form.contato.value|default:'' }}">
+      </div>
+      <div class="field" style="justify-content:center;">
+        <label>
+          <input type="checkbox" name="contato_nao_informado"
+            {% if form.contato_nao_informado.value %}checked{% endif %}>
+          Não informado
+        </label>
+      </div>
+    </div>
+</div>
+
+<div class="card">
+  <h2>Dados do Atendimento</h2>
+  <div class="form-grid">
+    <div class="field full">
+      <label>Tipo de procedimento</label>
+      <div class="radio-group">
+        {% for val, label in form.fields.tipo_procedimento.choices %}
+        <label>
+          <input type="radio" name="tipo_procedimento" value="{{ val }}"
+            {% if form.tipo_procedimento.value == val %}checked{% endif %}>
+          {{ label }}
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="field full">
+      <label for="id_procedimento">Procedimento</label>
+      <input type="text" name="procedimento" id="id_procedimento" required
+             value="{{ form.procedimento.value|default:'' }}">
+    </div>
+    <div class="field">
+      <label for="id_acs">ACS</label>
+      <input type="text" name="acs" id="id_acs"
+             value="{{ form.acs.value|default:'' }}">
+    </div>
+    <div class="field">
+      <label for="id_contato_acs">Contato ACS</label>
+      <input type="text" name="contato_acs" id="id_contato_acs"
+             value="{{ form.contato_acs.value|default:'' }}">
+    </div>
+    <div class="field">
+      <label for="id_horario">Horário</label>
+      <input type="time" name="horario" id="id_horario"
+             value="{{ form.horario.value|default:'' }}">
+    </div>
+    <div class="field">
+      <label for="id_data_atendimento">Data</label>
+      <input type="date" name="data_atendimento" id="id_data_atendimento"
+             value="{{ form.data_atendimento.value|default:'' }}">
+    </div>
+    <div class="field full">
+      <label for="id_local">Local</label>
+      <input type="text" name="local" id="id_local"
+             value="{{ form.local.value|default:'' }}">
+    </div>
+    <div class="field">
+      <label for="id_data_boleto">Data do boleto</label>
+      <input type="date" name="data_boleto" id="id_data_boleto"
+             value="{{ form.data_boleto.value|default:'' }}">
+    </div>
+  </div>
+
+  <div class="acoes">
+    <a href="{% url 'index' %}" class="btn btn-voltar">Voltar</a>
+    <button type="submit" class="btn btn-salvar">Salvar</button>
+  </div>
+  </form>
+</div>
+{% endblock %}
