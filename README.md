@@ -114,12 +114,7 @@ pasta Sicop-web e ative o ambiente virtual antes de atualizar.
 
 Depois, acesse http://127.0.0.1:8000/ no navegador.
 
-Para enviar alterações para o GitHub, use:
 
-   git status
-   git add .
-   git commit -m "Descreva a alteração realizada"
-   git push
 
 Banco de dados
 --------------
